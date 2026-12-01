@@ -23,7 +23,6 @@ name: Sahil Mohurle
 education: BCCA Graduate (2026)
 location: Nagpur, Maharashtra, India
 
-career_goal: Cloud & DevOps Engineer
 
 interests:
   - Cloud Computing
