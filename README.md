@@ -1,712 +1,207 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sahil Mohurle — Entry-Level AWS Cloud & DevOps Engineer Portfolio" />
-  <title>Sahil Mohurle | AWS Cloud & DevOps Engineer</title>
-  <style>
-    /* ==========================================================================
-       CSS Variables & Theme Configuration
-       ========================================================================== */
-    :root {
-      /* Backgrounds */
-      --bg-primary: #0f1115;       /* Deep charcoal slate */
-      --bg-secondary: #161920;     /* Elevated card surface */
-      --bg-tertiary: #1e222b;      /* Hover & badge surface */
-
-      /* Text Colors */
-      --text-primary: #f1f3f5;     /* Crisp off-white */
-      --text-secondary: #9ca3af;   /* Muted slate gray */
-      --text-muted: #6b7280;       /* Subtle metadata */
-
-      /* Accents */
-      --accent-primary: #e5a93b;   /* Muted amber/gold */
-      --accent-hover: #f3bc52;     /* Brighter gold on hover */
-      --accent-subtle: rgba(229, 169, 59, 0.12);
-      --status-green: #10b981;     /* Open to work indicator */
-
-      /* Borders & Shadows */
-      --border-color: #262b36;
-      --border-hover: #3b4252;
-      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
-
-      /* Typography */
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-      /* Layout */
-      --max-width: 960px;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-    }
-
-    /* ==========================================================================
-       Base & Reset
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding: 0 1.25rem;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    /* ==========================================================================
-       Layout Container
-       ========================================================================== */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    section {
-      padding: 3rem 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-prefix {
-      font-family: var(--font-mono);
-      color: var(--accent-primary);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    /* ==========================================================================
-       Hero Header
-       ========================================================================== */
-    header {
-      padding: 4.5rem 0 3.5rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .top-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      color: var(--text-primary);
-      font-size: 0.8rem;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--status-green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--status-green);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
-    }
-
-    .role-title {
-      font-family: var(--font-mono);
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--accent-primary);
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-
-    .bio {
-      max-width: 680px;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-
-    .action-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.1rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent-primary);
-      background-color: var(--bg-tertiary);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-primary);
-      color: #0f1115;
-      border-color: var(--accent-primary);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .copy-wrapper {
-      position: relative;
-      display: inline-block;
-    }
-
-    .tooltip {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      background-color: var(--accent-primary);
-      color: #0f1115;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .tooltip.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ==========================================================================
-       Core Technical Skills Grid
-       ========================================================================== */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-group {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.35rem;
-    }
-
-    .skill-group h3 {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--accent-primary);
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      background-color: var(--bg-tertiary);
-      color: var(--text-primary);
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-    }
-
-    /* ==========================================================================
-       Featured Cloud & DevOps Projects
-       ========================================================================== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-card);
-    }
-
-    .project-title {
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin-bottom: 0.65rem;
-      color: var(--text-primary);
-    }
-
-    .project-desc {
-      font-size: 0.925rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.25rem;
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .stack-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-primary);
-      background-color: var(--accent-subtle);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-    }
-
-    .project-link {
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .project-link:hover {
-      color: var(--accent-primary);
-    }
-
-    /* ==========================================================================
-       Hands-On Labs & Certifications
-       ========================================================================== */
-    .labs-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .lab-item {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.15rem 1.4rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .lab-info h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    .lab-info p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .lab-badge {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      background-color: var(--bg-tertiary);
-      border: 1px solid var(--border-color);
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    footer {
-      padding: 2.5rem 0 3.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-      color: var(--text-muted);
-    }
-
-    footer a:hover {
-      color: var(--accent-primary);
-    }
-
-    /* ==========================================================================
-       Responsive Tweaks
-       ========================================================================== */
-    @media (max-width: 600px) {
-      header {
-        padding: 3rem 0 2.5rem;
-      }
-
-      section {
-        padding: 2.25rem 0;
-      }
-
-      .lab-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- ====================================================================
-         Hero Header
-         ==================================================================== -->
-    <header>
-      <div class="top-meta">
-        <span>📍 Nagpur, India</span>
-        <span class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          Open to Cloud / DevOps Roles
-        </span>
-      </div>
-
-      <h1>Sahil Mohurle</h1>
-      <p class="role-title">&gt;_ Entry-Level AWS Cloud &amp; DevOps Engineer</p>
-
-      <p class="bio">
-        Hands-on cloud enthusiast experienced in designing resilient multi-tier AWS architectures, administering Linux servers, and automating deployment workflows. Focused on high availability, infrastructure security, and reliable web stack operations.
-      </p>
-
-      <nav class="action-links" aria-label="Primary profile links">
-        <a href="https://github.com/sahilmohurle" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/sahilmohurle" target="_blank" rel="noopener noreferrer" class="btn">
-          LinkedIn
-        </a>
-        <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="btn">
-          Resume (PDF)
-        </a>
-        <div class="copy-wrapper">
-          <button type="button" id="copy-email-btn" class="btn" data-email="sahil.mohurle@example.com">
-            Copy Email
-          </button>
-          <span id="copy-tooltip" class="tooltip" role="status" aria-live="polite">Copied!</span>
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <!-- ==================================================================
-           Core Technical Skills
-           ================================================================== -->
-      <section id="skills">
-        <div class="section-header">
-          <span class="section-prefix">01 //</span>
-          <h2>Core Technical Skills</h2>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>Cloud (AWS)</h3>
-            <div class="skill-tags">
-              <span class="tag">EC2</span>
-              <span class="tag">VPC</span>
-              <span class="tag">IAM</span>
-              <span class="tag">S3</span>
-              <span class="tag">ALB</span>
-              <span class="tag">Auto Scaling</span>
-              <span class="tag">Route 53</span>
-              <span class="tag">AWS CLI</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>OS &amp; Web Servers</h3>
-            <div class="skill-tags">
-              <span class="tag">Linux (Ubuntu/RHEL)</span>
-              <span class="tag">SSH</span>
-              <span class="tag">LVM / Storage</span>
-              <span class="tag">Nginx</span>
-              <span class="tag">Apache</span>
-              <span class="tag">PM2</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>DevOps &amp; VCS</h3>
-            <div class="skill-tags">
-              <span class="tag">Git</span>
-              <span class="tag">GitHub</span>
-              <span class="tag">CI/CD Pipelines</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Bash Scripting</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Databases &amp; Scripting</h3>
-            <div class="skill-tags">
-              <span class="tag">MariaDB</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Python</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Featured Cloud & DevOps Projects
-           ================================================================== -->
-      <section id="projects">
-        <div class="section-header">
-          <span class="section-prefix">02 //</span>
-          <h2>Featured Cloud &amp; DevOps Projects</h2>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <div>
-              <h3 class="project-title">High-Availability 3-Tier Web App on AWS</h3>
-              <p class="project-desc">
-                Architected a fault-tolerant three-tier web deployment inside a custom VPC with public and private subnets. Configured an Application Load Balancer, Auto Scaling Group, isolated MariaDB backend, S3 static asset storage, and custom DNS routing via Route 53.
-              </p>
-              <div class="project-stack">
-                <span class="stack-pill">VPC</span>
-                <span class="stack-pill">ALB</span>
-                <span class="stack-pill">ASG</span>
-                <span class="stack-pill">EC2</span>
-                <span class="stack-pill">MariaDB</span>
-                <span class="stack-pill">Route 53</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/sahilmohurle/aws-3tier-architecture" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub Repo &rarr;
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="project-link">
-                Architecture &rarr;
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="project-card">
-            <div>
-              <h3 class="project-title">Automated Linux Server &amp; Web Stack Setup</h3>
-              <p class="project-desc">
-                Developed modular Bash provisioning scripts to bootstrap Ubuntu servers with automated Nginx reverse proxy configuration, PM2 process management, and UFW firewall rules. Applied SSH key-only authentication and privilege hardening to reduce attack surface.
-              </p>
-              <div class="project-stack">
-                <span class="stack-pill">Bash</span>
-                <span class="stack-pill">Ubuntu Linux</span>
-                <span class="stack-pill">Nginx</span>
-                <span class="stack-pill">PM2</span>
-                <span class="stack-pill">SSH Hardening</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/sahilmohurle/linux-webstack-bootstrap" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub Repo &rarr;
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="project-link">
-                Documentation &rarr;
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card">
-            <div>
-              <h3 class="project-title">Personal Cloud Portfolio Deployment on AWS</h3>
-              <p class="project-desc">
-                Deployed and hosted a responsive portfolio site using AWS S3 static hosting paired with Route 53 custom domain management and IAM least-privilege bucket policies. Automated deployment updates directly from GitHub repositories using AWS CLI workflows.
-              </p>
-              <div class="project-stack">
-                <span class="stack-pill">AWS S3</span>
-                <span class="stack-pill">Route 53</span>
-                <span class="stack-pill">IAM</span>
-                <span class="stack-pill">AWS CLI</span>
-                <span class="stack-pill">Git</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/sahilmohurle/cloud-portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub Repo &rarr;
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="project-link">
-                Live Demo &rarr;
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Hands-On Labs & Training
-           ================================================================== -->
-      <section id="labs">
-        <div class="section-header">
-          <span class="section-prefix">03 //</span>
-          <h2>Hands-On Labs &amp; Training</h2>
-        </div>
-
-        <div class="labs-list">
-          <div class="lab-item">
-            <div class="lab-info">
-              <h3>AWS Network Isolation &amp; VPC Peering Lab</h3>
-              <p>Configured multi-VPC peering connections, custom route tables, stateful Security Groups, and stateless NACLs to enforce strict tier-to-tier traffic boundaries.</p>
-            </div>
-            <span class="lab-badge">AWS VPC / Security</span>
-          </div>
-
-          <div class="lab-item">
-            <div class="lab-info">
-              <h3>Linux Storage (LVM), Permissions &amp; Service Troubleshooting</h3>
-              <p>Managed logical volumes using <code>fdisk</code> and LVM, configured POSIX permissions and symbolic/hard links, and debugged systemd service &amp; SSH connectivity issues.</p>
-            </div>
-            <span class="lab-badge">Linux SysAdmin</span>
-          </div>
-
-          <div class="lab-item">
-            <div class="lab-info">
-              <h3>Cloud &amp; DevOps Engineering Program (CDEC-AI)</h3>
-              <p>Intensive practical training covering AWS cloud infrastructure, Linux administration, containerization with Docker, version control, and CI/CD automation.</p>
-            </div>
-            <span class="lab-badge">Cloud &amp; DevOps Track</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ====================================================================
-         Footer
-         ==================================================================== -->
-    <footer>
-      <div>
-        &copy; <span id="current-year"></span> Sahil Mohurle &middot; Hosted on GitHub Pages
-      </div>
-      <div>
-        <a href="https://github.com/sahilmohurle" target="_blank" rel="noopener noreferrer">github.com/sahilmohurle</a>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Minimal Vanilla JS for Copy Email & Dynamic Year -->
-  <script>
-    (function () {
-      // Set current year in footer
-      const yearEl = document.getElementById("current-year");
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
-
-      // Copy Email button with tooltip feedback
-      const copyBtn = document.getElementById("copy-email-btn");
-      const tooltip = document.getElementById("copy-tooltip");
-      let tooltipTimeout;
-
-      if (copyBtn && tooltip) {
-        copyBtn.addEventListener("click", async () => {
-          const email = copyBtn.getAttribute("data-email");
-          try {
-            await navigator.clipboard.writeText(email);
-          } catch {
-            // Fallback for older browsers or restricted contexts
-            const tempInput = document.createElement("input");
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-          }
-
-          tooltip.classList.add("show");
-          clearTimeout(tooltipTimeout);
-          tooltipTimeout = setTimeout(() => {
-            tooltip.classList.remove("show");
-          }, 2000);
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+<!-- =====================================================================
+  GitHub Profile README — Sahil Mohurle
+  Publish this in a PUBLIC repo named exactly:  sahilmohurle/sahilmohurle
+  Search this file for "EDIT" to find the spots you must personalise.
+====================================================================== -->
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:020617,45:0B3A6F,100:06B6D4&text=Sahil%20Mohurle&fontColor=ffffff&fontSize=58&fontAlignY=38&desc=Cloud%20%26%20DevOps%20Engineer%20%7C%20Fresher&descAlignY=60&descSize=20&animation=fadeIn" width="100%" alt="Sahil Mohurle — Cloud and DevOps Engineer (Fresher)" />
+
+<a href="https://github.com/sahilmohurle">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1200&color=22D3EE&center=true&vCenter=true&width=520&height=45&lines=Cloud+Computing+Enthusiast;AWS+Practitioner;Linux+Enthusiast;Aspiring+DevOps+Engineer" alt="Typing animation: Cloud Computing Enthusiast, AWS Practitioner, Linux Enthusiast, Aspiring DevOps Engineer" />
+</a>
+
+<br/>
+
+<img src="https://img.shields.io/badge/Cloud-AWS-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="Cloud AWS" />
+<img src="https://img.shields.io/badge/OS-Linux-0B3A6F?style=for-the-badge&logo=linux&logoColor=22D3EE&labelColor=020617" alt="OS Linux" />
+<img src="https://img.shields.io/badge/Focus-DevOps-0B3A6F?style=for-the-badge&logo=gnubash&logoColor=22D3EE&labelColor=020617" alt="Focus DevOps" />
+<img src="https://img.shields.io/badge/Status-Open%20to%20Opportunities-06B6D4?style=for-the-badge&labelColor=020617" alt="Open to opportunities" />
+
+<br/><br/>
+
+<a href="https://github.com/sahilmohurle?tab=followers"><img src="https://img.shields.io/github/followers/sahilmohurle?style=flat-square&logo=github&color=0B3A6F&labelColor=020617&logoColor=22D3EE" alt="GitHub followers" /></a>
+<a href="https://github.com/sahilmohurle?tab=repositories"><img src="https://img.shields.io/badge/Location-Nagpur%2C%20India-0B3A6F?style=flat-square&logo=googlemaps&logoColor=22D3EE&labelColor=020617" alt="Location Nagpur, India" /></a>
+<img src="https://img.shields.io/badge/Education-BCCA%202026-0B3A6F?style=flat-square&logo=academia&logoColor=22D3EE&labelColor=020617" alt="Education BCCA 2026" />
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:06B6D4,100:2563EB" width="100%" alt="divider" />
+
+## 👨‍💻 About Me
+
+```yaml
+name:       Sahil Mohurle
+education:  BCCA Graduate (2026)
+location:   Nagpur, Maharashtra, India
+goal:       Cloud Engineer / DevOps Engineer (Fresher)
+interests:  [AWS, Linux, Cloud Computing, DevOps, Automation]
+learning:   [Docker, Kubernetes, Jenkins, Terraform, CI/CD]
+status:     Open to fresher Cloud / DevOps opportunities
+```
+
+I'm a **BCCA graduate** building a career in **cloud infrastructure and DevOps**. I learn by doing: I work hands-on in **AWS** and **Linux**, keep my work under version control with **Git and GitHub**, and I'm now extending into **containers, orchestration, infrastructure as code and CI/CD**.
+
+My goal is a **Cloud Engineer / DevOps Engineer** role where I can build reliable, automated and scalable infrastructure, and keep growing alongside a strong engineering team.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:2563EB,100:06B6D4" width="100%" alt="divider" />
+
+## 🛠️ Technical Skills
+
+<div align="center">
+
+### ✅ Hands-on / Practiced
+
+| Category | Technologies |
+|:--|:--|
+| ☁️ **Cloud** | <img src="https://skillicons.dev/icons?i=aws&theme=dark" alt="AWS" height="44" align="center" /> &nbsp;**Amazon Web Services** |
+| 🐧 **Operating System** | <img src="https://skillicons.dev/icons?i=linux&theme=dark" alt="Linux" height="44" align="center" /> &nbsp;**Linux** |
+| 🔀 **Version Control** | <img src="https://skillicons.dev/icons?i=git,github&theme=dark" alt="Git and GitHub" height="44" align="center" /> &nbsp;**Git & GitHub** |
+
+### 📚 Currently Learning
+
+<img src="https://skillicons.dev/icons?i=docker,kubernetes,jenkins,terraform&theme=dark" alt="Docker, Kubernetes, Jenkins, Terraform" height="56" />
+
+<img src="https://img.shields.io/badge/Docker-learning-0B3A6F?style=flat-square&logo=docker&logoColor=22D3EE&labelColor=020617" alt="Docker — learning" />
+<img src="https://img.shields.io/badge/Kubernetes-learning-0B3A6F?style=flat-square&logo=kubernetes&logoColor=22D3EE&labelColor=020617" alt="Kubernetes — learning" />
+<img src="https://img.shields.io/badge/Jenkins-learning-0B3A6F?style=flat-square&logo=jenkins&logoColor=22D3EE&labelColor=020617" alt="Jenkins — learning" />
+<img src="https://img.shields.io/badge/Terraform-learning-0B3A6F?style=flat-square&logo=terraform&logoColor=22D3EE&labelColor=020617" alt="Terraform — learning" />
+<img src="https://img.shields.io/badge/CI%2FCD-learning-0B3A6F?style=flat-square&logo=githubactions&logoColor=22D3EE&labelColor=020617" alt="CI/CD — learning" />
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:06B6D4,100:2563EB" width="100%" alt="divider" />
+
+## ☁️ AWS Hands-on Experience
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/IAM-Identity%20%26%20Access-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="IAM" />
+<img src="https://img.shields.io/badge/EC2-Compute-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="EC2" />
+<img src="https://img.shields.io/badge/S3-Storage-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="S3" />
+<img src="https://img.shields.io/badge/VPC-Networking-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="VPC" />
+<img src="https://img.shields.io/badge/ALB-Load%20Balancing-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="ALB" />
+<img src="https://img.shields.io/badge/ASG-Auto%20Scaling-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="Auto Scaling Groups" />
+<img src="https://img.shields.io/badge/Route%2053-DNS-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="Route 53" />
+<img src="https://img.shields.io/badge/VPC%20Flow%20Logs-Monitoring-0B3A6F?style=for-the-badge&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="VPC Flow Logs" />
+
+</div>
+
+<br/>
+
+| Service | Area | Hands-on practice |
+|:--|:--|:--|
+| 🔐 **IAM** | Security | Identity and access management |
+| 🖥️ **EC2** | Compute | Virtual servers on AWS |
+| 🪣 **S3** | Storage | Object storage |
+| 🌐 **VPC** | Networking | Isolated virtual networks |
+| ⚖️ **ALB** | Load balancing | Application Load Balancer |
+| 📈 **Auto Scaling Groups** | Scalability | Automatic capacity management |
+| 🧭 **Route 53** | DNS | Domain and DNS routing |
+| 📊 **VPC Flow Logs** | Observability | Network traffic logging |
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:2563EB,100:06B6D4" width="100%" alt="divider" />
+
+## 🚀 Projects & Practical Labs
+
+<!-- EDIT: Replace each link below with the real repo URL for that lab. Delete any card that does not match work you have actually done. Add new ones as you build them. -->
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 VPC Networking &amp; Flow Logs</h3>
+      <p>Custom network design and traffic visibility on AWS.</p>
+      <p><img src="https://img.shields.io/badge/AWS-VPC-0B3A6F?style=flat-square&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="AWS VPC" /> <img src="https://img.shields.io/badge/Flow%20Logs-0B3A6F?style=flat-square&labelColor=020617&color=0B3A6F" alt="Flow Logs" /></p>
+      <a href="https://github.com/sahilmohurle?tab=repositories" title="Open my repositories">📂 View lab →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚖️ Scalable Web Tier on AWS</h3>
+      <p>EC2 behind an Application Load Balancer with Auto Scaling.</p>
+      <p><img src="https://img.shields.io/badge/AWS-EC2%20%7C%20ALB%20%7C%20ASG-0B3A6F?style=flat-square&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="AWS EC2, ALB, ASG" /></p>
+      <a href="https://github.com/sahilmohurle?tab=repositories" title="Open my repositories">📂 View lab →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔐 IAM &amp; S3 Access Control</h3>
+      <p>Permissions and secure storage access on AWS.</p>
+      <p><img src="https://img.shields.io/badge/AWS-IAM%20%7C%20S3-0B3A6F?style=flat-square&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="AWS IAM and S3" /></p>
+      <a href="https://github.com/sahilmohurle?tab=repositories" title="Open my repositories">📂 View lab →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧭 DNS Routing with Route 53</h3>
+      <p>Domain and DNS routing for AWS-hosted workloads.</p>
+      <p><img src="https://img.shields.io/badge/AWS-Route%2053-0B3A6F?style=flat-square&logo=amazonaws&logoColor=22D3EE&labelColor=020617" alt="AWS Route 53" /></p>
+      <a href="https://github.com/sahilmohurle?tab=repositories" title="Open my repositories">📂 View lab →</a>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>📌 Coming next (in progress)</b></summary>
+<br/>
+
+- 🐳 Containerising applications with **Docker**
+- ☸️ Running workloads on **Kubernetes**
+- 🏗️ Provisioning AWS infrastructure with **Terraform**
+- 🔁 Building **CI/CD pipelines** with **Jenkins**
+
+</details>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:06B6D4,100:2563EB" width="100%" alt="divider" />
+
+## 📊 GitHub Statistics
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=sahilmohurle&show_icons=true&hide_border=true&bg_color=0B1220&title_color=22D3EE&icon_color=38BDF8&text_color=C9D1D9&ring_color=06B6D4&include_all_commits=true&count_private=true" alt="Sahil's GitHub stats" width="48%" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sahilmohurle&layout=compact&hide_border=true&bg_color=0B1220&title_color=22D3EE&text_color=C9D1D9&langs_count=8" alt="Most used languages" width="48%" />
+
+<br/>
+
+<img src="https://streak-stats.demolab.com?user=sahilmohurle&hide_border=true&background=0B1220&ring=06B6D4&fire=38BDF8&currStreakNum=22D3EE&sideNums=C9D1D9&currStreakLabel=22D3EE&sideLabels=94A3B8&dates=64748B" alt="GitHub contribution streak" width="96%" />
+
+<br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=sahilmohurle&bg_color=0B1220&color=22D3EE&line=2563EB&point=06B6D4&area=true&area_color=0B3A6F&hide_border=true" alt="Contribution activity graph" width="96%" />
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:2563EB,100:06B6D4" width="100%" alt="divider" />
+
+## 🎯 Current Learning Goals
+
+- [x] AWS core services: IAM, EC2, S3, VPC, ALB, Auto Scaling Groups, Route 53, VPC Flow Logs
+- [x] Linux fundamentals
+- [x] Git & GitHub for version control
+- [ ] Docker: containerise and run applications
+- [ ] Kubernetes: container orchestration
+- [ ] Terraform: infrastructure as code
+- [ ] Jenkins: build automation
+- [ ] CI/CD: automated build, test and deploy pipelines
+- [ ] Publish documented hands-on labs on GitHub
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:06B6D4,100:2563EB" width="100%" alt="divider" />
+
+## 🤝 Let's Connect
+
+<div align="center">
+
+I'm open to **Cloud Engineer / DevOps Engineer (Fresher)** opportunities. Feel free to reach out.
+
+<a href="https://github.com/sahilmohurle" title="Visit my GitHub">
+  <img src="https://img.shields.io/badge/GitHub-sahilmohurle-0B3A6F?style=for-the-badge&logo=github&logoColor=22D3EE&labelColor=020617" alt="GitHub" />
+</a>
+<!-- EDIT: replace YOUR-LINKEDIN-USERNAME with your real LinkedIn handle -->
+<a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" title="Connect on LinkedIn">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=020617" alt="LinkedIn" />
+</a>
+
+<br/><br/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=140&color=0:020617,45:0B3A6F,100:06B6D4" width="100%" alt="footer" />
+
+<sub>⭐ Thanks for visiting. Always learning, always building.</sub>
+
+</div>
